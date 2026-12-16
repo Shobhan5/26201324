@@ -53,7 +53,7 @@ I run each notebook from this folder, top to bottom, after placing the correspon
 
 ## methodological notes
 
-- Q1 uses only math and writing scores as predictors, as prescribed. It compares multiple OLS against a training-mean baseline.
+- Q1 uses only math and writing scores as predictors, as prescribed. It compares multiple OLS against a training-mean baseline. It helps us compare the evaluation metrics.
 - Q2 treats malignant (`M`) as the positive class, removes identifier/export columns, engineers `radius_worst - radius_mean`, and tunes linear SVM `C` by stratified CV on the training partition.
 - Q3 treats Glass Type 1 or 2 as positive and all other types as negative. It uses only RI, Mg, Al and Ca, standardizes using training data, implements batch gradient descent with binary cross-entropy, compares three learning rates, and benchmarks sklearn logistic regression.
 - Test metrics are generated only when you execute the notebooks with the specified datasets. No uncomputed metrics are fabricated in this submission.
