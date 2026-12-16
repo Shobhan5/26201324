@@ -20,7 +20,7 @@ This folder contains the three assigned practical notebooks:
     └── glass.csv
 ```
 
-The CSV files are not bundled here. Retrieve the datasets from the Kaggle pages below and place them in `data/` with the exact filenames shown. This avoids redistributing dataset copies and follows the exam instruction not to upload restricted datasets.
+The CSV files are not bundled here. I retrieve the datasets from the Kaggle pages below and place them in `data/` with the exact filenames shown. This avoids redistributing dataset copies and follows the exam instruction not to upload restricted datasets.
 
 ## Dataset sources and filenames
 
@@ -31,7 +31,7 @@ The CSV files are not bundled here. Retrieve the datasets from the Kaggle pages 
 3. Glass Classification — https://www.kaggle.com/datasets/uciml/glass  
    Expected file: `data/glass.csv`
 
-Download manually from Kaggle, or use the Kaggle CLI after configuring your own credentials:
+we download manually from Kaggle, or use the Kaggle CLI after configuring your own credentials:
 ```bash
 pip install kaggle
 kaggle datasets download -d spscientist/students-performance-in-exams -p data --unzip
@@ -49,10 +49,9 @@ python -m venv .venv
 pip install -r requirements.txt
 jupyter lab
 ```
+we run each notebook from this folder, top to bottom, after placing the corresponding CSV under `data/`. The notebooks use `random_state=42`, hold out the test set for final evaluation, and fit data-dependent preprocessing only on training data (or within CV pipelines).
 
-Run each notebook from this folder, top to bottom, after placing the corresponding CSV under `data/`. The notebooks use `random_state=42`, hold out the test set for final evaluation, and fit data-dependent preprocessing only on training data (or within CV pipelines).
-
-## Important methodological notes
+## methodological notes
 
 - Q1 uses only math and writing scores as predictors, as prescribed. It compares multiple OLS against a training-mean baseline.
 - Q2 treats malignant (`M`) as the positive class, removes identifier/export columns, engineers `radius_worst - radius_mean`, and tunes linear SVM `C` by stratified CV on the training partition.
