@@ -31,7 +31,7 @@ The CSV files are not bundled here. I retrieve the datasets from the Kaggle page
 3. Glass Classification — https://www.kaggle.com/datasets/uciml/glass  
    Expected file: `data/glass.csv`
 
-we download manually from Kaggle, or use the Kaggle CLI after configuring your own credentials:
+I download manually from Kaggle, or use the Kaggle CLI after configuring your own credentials:
 ```bash
 pip install kaggle
 kaggle datasets download -d spscientist/students-performance-in-exams -p data --unzip
@@ -49,7 +49,7 @@ python -m venv .venv
 pip install -r requirements.txt
 jupyter lab
 ```
-we run each notebook from this folder, top to bottom, after placing the corresponding CSV under `data/`. The notebooks use `random_state=42`, hold out the test set for final evaluation, and fit data-dependent preprocessing only on training data (or within CV pipelines).
+I run each notebook from this folder, top to bottom, after placing the corresponding CSV under `data/`. The notebooks use `random_state=42`, hold out the test set for final evaluation, and fit data-dependent preprocessing only on training data (or within CV pipelines).
 
 ## methodological notes
 
